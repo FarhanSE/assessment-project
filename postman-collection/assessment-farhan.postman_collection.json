@@ -1,0 +1,329 @@
+{
+	"info": {
+		"_postman_id": "b68e969d-b66e-44dd-a740-b61c0c24aeb6",
+		"name": "assessment-farhan",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "18437010",
+		"_collection_link": "https://mmm222-5045.postman.co/workspace/MMM-Workspace~10ddfd1e-7dc9-49ff-87d8-54e41cd700b9/collection/18437010-b68e969d-b66e-44dd-a740-b61c0c24aeb6?action=share&source=collection_link&creator=18437010"
+	},
+	"item": [
+		{
+			"name": "Register User",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"Adil@gmail.com\",\n    \"password\": \"123\",\n    \"username\": \"adil\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{localhost}}v1/user/register/",
+					"host": [
+						"{{localhost}}v1"
+					],
+					"path": [
+						"user",
+						"register",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login User",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    // \"email\": \"mher.farhan@gmail.com\", // project owner\n    \"email\": \"ali@gmail.com\", // member in project\n    \"password\": \"123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{localhost}}v1/user/login/",
+					"host": [
+						"{{localhost}}v1"
+					],
+					"path": [
+						"user",
+						"login",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Refresh Token",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc1NjE4MTg5MSwiaWF0IjoxNzU2MDk1NDkxLCJqdGkiOiI2MzQzZDg4YTczOTE0MjY3ODc2NTJkMWVjMWQ0YmQzMSIsInVzZXJfaWQiOiIxIn0.Lak8BPUe4iWPjEDsVHiEwoDjj1jA5iLihIjUSzxmnFk\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{localhost}}v1/user/refresh/",
+					"host": [
+						"{{localhost}}v1"
+					],
+					"path": [
+						"user",
+						"refresh",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Project",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTAwNjEzLCJpYXQiOjE3NTYxMDAzMTMsImp0aSI6IjE3NTMyYjQ0NWNiNzRkZjY4NWNhYTA5MjkxZTVmYTI0IiwidXNlcl9pZCI6IjEifQ.C5MLoxIkz2VLWVzFSEeWhJOixSiD9eW7u9KWT81sdoE",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"AI Tunnel Project\",\n  \"description\": \"Highway tunnel automation with AI integration\",\n  \"start_date\": \"2025-09-01\",\n  \"end_date\": \"2026-03-31\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{localhost}}v1/actions/projects/",
+					"host": [
+						"{{localhost}}v1"
+					],
+					"path": [
+						"actions",
+						"projects",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Project Members",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTkzMzQ1LCJpYXQiOjE3NTYxMDY5NDUsImp0aSI6IjhlNGY3MWM2YjAwMTRhYTA4Y2I2ZTlhYWRlNzdiNDQyIiwidXNlcl9pZCI6IjIifQ.46NbyREF6-dEXYeZRzFtGWT7ja2jrRNQI0Bq4rSjtYQ",
+						"type": "text"
+					},
+					{
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"members\": [4, 5]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{localhost}}v1/actions/projects/1/add-members/",
+					"host": [
+						"{{localhost}}v1"
+					],
+					"path": [
+						"actions",
+						"projects",
+						"1",
+						"add-members",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Project Details",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTkzMzQ1LCJpYXQiOjE3NTYxMDY5NDUsImp0aSI6IjhlNGY3MWM2YjAwMTRhYTA4Y2I2ZTlhYWRlNzdiNDQyIiwidXNlcl9pZCI6IjIifQ.46NbyREF6-dEXYeZRzFtGWT7ja2jrRNQI0Bq4rSjtYQ",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{localhost}}v1/actions/projects/1",
+					"host": [
+						"{{localhost}}v1"
+					],
+					"path": [
+						"actions",
+						"projects",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Task",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTkzNDEwLCJpYXQiOjE3NTYxMDcwMTAsImp0aSI6Ijk1OTI4NmEyNDBkMDQ0OGY4NDhhN2YyYjA3Y2NkNmU1IiwidXNlcl9pZCI6IjEifQ.Mym73AW2NQ9iUoniBAdOTYMAB_zGLMYJ308ZDwovjmM",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Prepare Stakeholder Analysis\",\n  \"description\": \"Collect data and run AI model for stakeholder interests\",\n  \"project\": 1,\n  \"status\": \"pending\",\n  \"due_date\": \"2025-09-15\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{localhost}}v1/actions/tasks/",
+					"host": [
+						"{{localhost}}v1"
+					],
+					"path": [
+						"actions",
+						"tasks",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Task",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTkzNDEwLCJpYXQiOjE3NTYxMDcwMTAsImp0aSI6Ijk1OTI4NmEyNDBkMDQ0OGY4NDhhN2YyYjA3Y2NkNmU1IiwidXNlcl9pZCI6IjEifQ.Mym73AW2NQ9iUoniBAdOTYMAB_zGLMYJ308ZDwovjmM",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"status\": \"done\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{localhost}}v1/actions/tasks/1/",
+					"host": [
+						"{{localhost}}v1"
+					],
+					"path": [
+						"actions",
+						"tasks",
+						"1",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Tasks",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTkzNDEwLCJpYXQiOjE3NTYxMDcwMTAsImp0aSI6Ijk1OTI4NmEyNDBkMDQ0OGY4NDhhN2YyYjA3Y2NkNmU1IiwidXNlcl9pZCI6IjEifQ.Mym73AW2NQ9iUoniBAdOTYMAB_zGLMYJ308ZDwovjmM",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{localhost}}v1/actions/tasks/",
+					"host": [
+						"{{localhost}}v1"
+					],
+					"path": [
+						"actions",
+						"tasks",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Task",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2MTkzNDEwLCJpYXQiOjE3NTYxMDcwMTAsImp0aSI6Ijk1OTI4NmEyNDBkMDQ0OGY4NDhhN2YyYjA3Y2NkNmU1IiwidXNlcl9pZCI6IjEifQ.Mym73AW2NQ9iUoniBAdOTYMAB_zGLMYJ308ZDwovjmM",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{localhost}}v1/actions/tasks/1/",
+					"host": [
+						"{{localhost}}v1"
+					],
+					"path": [
+						"actions",
+						"tasks",
+						"1",
+						""
+					],
+					"query": [
+						{
+							"key": "",
+							"value": "",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
